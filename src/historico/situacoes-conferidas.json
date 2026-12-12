@@ -1,0 +1,37 @@
+[
+  {
+    "codigo": "PJ078-2022",
+    "de": "EM EXECUÇÃO",
+    "para": "CANCELADO",
+    "em": "2026-12-12",
+    "motivo": "Cancelada no SIGAA depois de coletada; o SIGAA não a mostra à conta do robô. Situação conferida na tela por servidor com vínculo da PROEX em 12/12/2026."
+  },
+  {
+    "codigo": "PJ062-2024",
+    "de": "EM EXECUÇÃO",
+    "para": "CANCELADO",
+    "em": "2026-12-12",
+    "motivo": "Cancelada no SIGAA depois de coletada; o SIGAA não a mostra à conta do robô. Situação conferida na tela por servidor com vínculo da PROEX em 12/12/2026."
+  },
+  {
+    "codigo": "PJ033-2024",
+    "de": "EM EXECUÇÃO",
+    "para": "CANCELADO",
+    "em": "2026-12-12",
+    "motivo": "Cancelada no SIGAA depois de coletada; o SIGAA não a mostra à conta do robô. Situação conferida na tela por servidor com vínculo da PROEX em 12/12/2026."
+  },
+  {
+    "codigo": "EV108-2021",
+    "de": "CONCLUÍDA",
+    "para": "CONCLUÍDA",
+    "em": "2026-12-12",
+    "motivo": "Não aparece em nenhuma busca na conta do robô, mas está CONCLUÍDA na tela do SIGAA, conferida por servidor com vínculo da PROEX em 12/12/2026. Causa desconhecida. Continua publicada."
+  },
+  {
+    "codigo": "PD024-2024",
+    "de": "CONCLUÍDA",
+    "para": "CONCLUÍDA",
+    "em": "2026-12-12",
+    "motivo": "Não aparece em nenhuma busca na conta do robô, mas está CONCLUÍDA na tela do SIGAA, conferida por servidor com vínculo da PROEX em 12/12/2026. Causa desconhecida. Continua publicada."
+  }
+]
