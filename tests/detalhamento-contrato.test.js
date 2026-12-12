@@ -68,6 +68,9 @@ test('cada arquivo da coleta traz as funções de fora que ele mesmo usa', () =>
     ['detalhamento-membros.js', 'anoDoCodigo', './tipos-acao'],
     ['detalhamento-membros.js', 'tipoDoCodigo', './tipos-acao'],
     ['detalhamento-navegacao.js', 'anoDoCodigo', './tipos-acao'],
+    ['detalhamento-navegacao.js', 'selecionarVinculoPROEX', '../automation/vinculo-proex'],
+    ['detalhamento-navegacao.js', 'buscaEstaCompleta', '../automation/vinculo-proex'],
+    ['descoberta.js', 'selecionarVinculoPROEX', '../automation/vinculo-proex'],
     ['detalhamento-navegacao.js', 'tipoDoCodigo', './tipos-acao'],
   ];
   for (const [arquivo, nome, modulo] of usos) {

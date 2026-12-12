@@ -25,13 +25,13 @@
     "de": "CONCLUÍDA",
     "para": "CONCLUÍDA",
     "em": "2026-12-12",
-    "motivo": "Não aparece em nenhuma busca na conta do robô, mas está CONCLUÍDA na tela do SIGAA, conferida por servidor com vínculo da PROEX em 12/12/2026. Causa desconhecida. Continua publicada."
+    "motivo": "Não aparecia na busca do robô, mas está CONCLUÍDA na tela do SIGAA, conferida por servidor com vínculo da PROEX em 12/12/2026. Causa achada no mesmo dia: a leitura das fichas não escolhia o vínculo da PROEX (ver src/automation/vinculo-proex.js). Continua publicada."
   },
   {
     "codigo": "PD024-2024",
     "de": "CONCLUÍDA",
     "para": "CONCLUÍDA",
     "em": "2026-12-12",
-    "motivo": "Não aparece em nenhuma busca na conta do robô, mas está CONCLUÍDA na tela do SIGAA, conferida por servidor com vínculo da PROEX em 12/12/2026. Causa desconhecida. Continua publicada."
+    "motivo": "Não aparecia na busca do robô, mas está CONCLUÍDA na tela do SIGAA, conferida por servidor com vínculo da PROEX em 12/12/2026. Causa achada no mesmo dia: a leitura das fichas não escolhia o vínculo da PROEX (ver src/automation/vinculo-proex.js). Continua publicada."
   }
 ]

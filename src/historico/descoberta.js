@@ -7,39 +7,14 @@ const storage   = require('./storage');
 
 // ── URLs e seletores ──────────────────────────────────────────────────────────
 const URL_PORTAL = 'https://sigaa.ufra.edu.br/sigaa/extensao/menu.jsf';
-const URL_VINCULOS = 'https://sigaa.ufra.edu.br/sigaa/vinculos.jsf';
-const RE_PROEX = /PR[ÓO].?REITORIA\s+DE\s+EXTENS[ÃA]O/i;
 
 // Prefixo de código → modalidade: um só lugar, compartilhado com o
 // detalhamento (que também precisa deduzir a modalidade pelo código).
 const { PREFIXO_PARA_TIPO, decompoCodigo } = require('./tipos-acao');
 
-// ── Escolha do vínculo ────────────────────────────────────────────────────────
-// O SSO às vezes deixa a sessão SEM vínculo ativo ("Não Definido" na trilha).
-// Nesse estado o SIGAA serve um formulário de "Buscar Ações" REDUZIDO (21
-// filtros), SEM o filtro de "Situação da Ação" — e a descoberta por CONCLUÍDA
-// quebra com "locator.click Timeout" no checkbox de situação. Escolher o vínculo
-// Servidor / PRÓ-REITORIA DE EXTENSÃO restaura o formulário completo (33 filtros,
-// com Situação). Comprovado em 25/08/2026 (scratch-diag-situacao8). Mesma raiz do
-// incidente da busca de discente (docs/incidente-busca-discente.md).
-async function selecionarVinculoPROEX(page, log) {
-  await page.goto(URL_VINCULOS, { waitUntil: 'domcontentloaded', timeout: 30000 }).catch(() => {});
-  await page.waitForTimeout(600);
-  // Remove o overlay de cookies, que pode cobrir os links de vínculo.
-  await page.evaluate(() => {
-    const d = document.getElementById('sigaa-cookie-consent');
-    if (d) { try { d.close(); } catch (e) { /* noop */ } d.remove(); }
-  }).catch(() => {});
-  const link = page.locator('a[href*="escolhaVinculo"]').filter({ hasText: RE_PROEX }).first();
-  if (await link.count().catch(() => 0)) {
-    await link.click({ timeout: 20000 }).catch(() => {});
-    await page.waitForLoadState('domcontentloaded', { timeout: 20000 }).catch(() => {});
-    await page.waitForTimeout(800);
-    log('Vínculo PRÓ-REITORIA DE EXTENSÃO selecionado.');
-  } else {
-    log('Aviso: link do vínculo PROEX não encontrado em vinculos.jsf (seguindo assim mesmo).');
-  }
-}
+// A escolha do vínculo PROEX mora em automation/vinculo-proex.js desde
+// 12/12/2026, porque a leitura das fichas passou a precisar dela também.
+const { selecionarVinculoPROEX } = require('../automation/vinculo-proex');
 
 // ── Função principal ──────────────────────────────────────────────────────────
 // filtros: { ano, situacao, tipos: [...] }

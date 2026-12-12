@@ -11,6 +11,7 @@
 // linha certa no meio da listagem — é o que marcarLinkDaLinha faz.
 
 const { tipoDoCodigo, anoDoCodigo } = require('./tipos-acao');
+const { selecionarVinculoPROEX, buscaEstaCompleta } = require('../automation/vinculo-proex');
 
 const URL_PORTAL = 'https://sigaa.ufra.edu.br/sigaa/extensao/menu.jsf';
 
@@ -30,6 +31,7 @@ async function abrirBuscarAcoes(page) {
     return false;
   }, texto);
 
+  let vinculoTentado = false;
   for (let tentativa = 1; tentativa <= 3; tentativa++) {
     // A partir da 2ª tentativa, reentra "limpo" no módulo antes de tentar
     if (tentativa > 1) {
@@ -55,6 +57,16 @@ async function abrirBuscarAcoes(page) {
       .catch(() => false);
 
     if (carregou) {
+      // Formulário reduzido = sessão sem vínculo escolhido. Ele esconde as
+      // ações canceladas, removidas e algumas concluídas (ver vinculo-proex.js).
+      // Escolhe o vínculo UMA vez e recomeça; se não adiantar, segue como está,
+      // para não trocar uma busca incompleta por busca nenhuma.
+      if (!vinculoTentado && !(await buscaEstaCompleta(page))) {
+        vinculoTentado = true;
+        await selecionarVinculoPROEX(page);
+        tentativa = 1;
+        continue;
+      }
       await page.waitForTimeout(500);
       return;
     }
