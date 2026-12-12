@@ -211,9 +211,15 @@ async function gerar() {
   } catch (e) {
     console.warn('[aviso] programas-vinculos.json ausente: os programas saem sem ações vinculadas');
   }
+  const naoAconteceu = new Set(acoes.filter((x) => !acaoValida(x.situacao)).map((x) => x.codigo));
   const vinculosDoPrograma = (cod) => {
     const v = vinculos && vinculos[cod];
-    return v ? (v.vinculadas || []).map((x) => x.cod) : null;
+    // (A situação é a de bi_acoes, a mesma que decide o que entra no painel.)
+    // Vinculada que a base sabe estar cancelada, removida ou não aprovada não
+    // aconteceu: sai da lista, pela mesma regra do painel (acaoValida). A que a
+    // base não conhece (anterior a 2021, por exemplo) continua, e a página de
+    // Validade a conta como vínculo para fora do recorte publicado.
+    return v ? (v.vinculadas || []).map((x) => x.cod).filter((c) => !naoAconteceu.has(c)) : null;
   };
   // Tela do SIGAA de programas e projetos (coleta de 15/11/2026).
   let telaProj = {};
