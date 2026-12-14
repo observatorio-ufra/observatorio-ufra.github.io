@@ -42,13 +42,23 @@ if (!situacao || !motivo || !codigos.length) {
   const c = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_KEY);
   const { data, error } = await c.from('acoes_historicas').select('codigo, situacao, detalhes').in('codigo', codigos);
   if (error) throw new Error(error.message);
+  const bir = await c.from('bi_acoes').select('codigo, situacao').in('codigo', codigos);
+  if (bir.error) throw new Error(bir.error.message);
+  const bi = bir.data;
   const registro = fs.existsSync(REGISTRO) ? JSON.parse(fs.readFileSync(REGISTRO, 'utf8')) : [];
   for (const cod of codigos) {
     const linha = data.find((d) => d.codigo === cod);
     if (!linha) { console.log(`${cod}: não está na base, nada a fazer`); continue; }
     const antes = (linha.detalhes && linha.detalhes.situacao) || linha.situacao || null;
-    if (antes === situacao) { console.log(`${cod}: já está como ${situacao}`); continue; }
-    console.log(`${cod}: ${antes} → ${situacao}${gravar ? '' : '  (ensaio)'}`);
+    // As DUAS tabelas são conferidas em separado: a ficha pode já estar certa e
+    // a tabela do painel continuar com a situação antiga (foi o caso de
+    // PJ085-2026 e PS022-2026 em 14/12/2026). Sair cedo olhando só a primeira
+    // deixava o painel desatualizado sem avisar ninguém.
+    const noPainel = (bi.find((x) => x.codigo === cod) || {}).situacao;
+    const precisaHist = antes !== situacao;
+    const precisaBi = noPainel !== undefined && noPainel !== situacao;
+    if (!precisaHist && !precisaBi) { console.log(`${cod}: já está como ${situacao} nas duas tabelas`); continue; }
+    console.log(`${cod}: coleta ${antes} | painel ${noPainel} → ${situacao}${gravar ? '' : '  (ensaio)'}`);
     if (!gravar) continue;
     const detalhes = linha.detalhes ? { ...linha.detalhes, situacao } : linha.detalhes;
     const u1 = await c.from('acoes_historicas').update({ situacao, detalhes }).eq('codigo', cod);
